@@ -7,16 +7,18 @@
  *  CARA PASANG (sekali saja):
  *  1. Buka Google Sheets baru -> menu Ekstensi -> Apps Script.
  *  2. Hapus isi Code.gs bawaan, tempel seluruh kode ini, lalu Simpan.
- *  3. Ganti ADMIN_USER di bawah (opsional), lalu isi ADMIN_PASSWORD_AWAL di fungsi
- *     setupAdminPassword(). Jalankan fungsi `setupAdminPassword` SEKALI
- *     (izinkan akses yang diminta), lalu HAPUS password dari kode.
- *  4. Jalankan fungsi `setup` SEKALI untuk membuat semua sheet.
- *  5. Deploy -> Deployment baru -> jenis "Aplikasi web":
+ *  3. Jalankan fungsi `setup` SEKALI untuk membuat semua sheet
+ *     (izinkan akses yang diminta).
+ *  4. Deploy -> Deployment baru -> jenis "Aplikasi web":
  *        Jalankan sebagai : Saya
  *        Yang memiliki akses : Siapa saja
  *     Salin URL Web App (berakhiran /exec).
- *  6. Di file HTML, isi:  const GOOGLE_SHEET_WEBAPP_URL = 'URL_WEB_APP_ANDA';
- *  7. Setiap mengubah kode ini: Deploy -> Kelola deployment -> Edit -> Versi baru.
+ *  5. Di file HTML, isi:  const GOOGLE_SHEET_WEBAPP_URL = 'URL_WEB_APP_ANDA';
+ *  6. Setiap mengubah kode ini: Deploy -> Kelola deployment -> Edit -> Versi baru.
+ *
+ *  Akun admin sudah bawaan (username: icalbwi). Password disimpan sebagai hash
+ *  SHA-256 (ADMIN_PASS_HASH), bukan teks asli. Untuk mengganti password, jalankan
+ *  fungsi `ubahPasswordAdmin` setelah mengisi password baru di dalamnya.
  *
  *  LOGIN ADMIN di aplikasi: ketik ADMIN_USER (tanpa tanda @) + password admin.
  *
@@ -30,7 +32,9 @@
  */
 
 // ---------------------------- KONFIGURASI -----------------------------------
-const ADMIN_USER = 'icalbwi';          // username admin (tanpa @), ubah sesuai keinginan
+const ADMIN_USER = 'icalbwi';          // username admin (tanpa @)
+// Hash SHA-256 dari password admin (password asli tidak disimpan di kode).
+const ADMIN_PASS_HASH = '3e41c27d3cac3402451ecca82971711248c33565079bc5a8fa34b22ea0080409';
 const SPREADSHEET_ID = '';             // kosongkan jika script dibuat dari dalam Google Sheets
 const TIMEZONE = 'Asia/Jakarta';
 const DRIVE_FOLDER_NAME = 'JadiASN_BuktiTransfer';
@@ -76,14 +80,16 @@ function setup() {
   Logger.log('Setup selesai. Sheet: ' + Object.keys(SHEETS).join(', '));
 }
 
-/** Jalankan SEKALI untuk menyimpan password admin, lalu hapus password dari kode ini. */
-function setupAdminPassword() {
-  const ADMIN_PASSWORD_AWAL = 'GANTI_DENGAN_PASSWORD_KUAT';
-  if (ADMIN_PASSWORD_AWAL === 'GANTI_DENGAN_PASSWORD_KUAT' || ADMIN_PASSWORD_AWAL.length < 8) {
-    throw new Error('Isi ADMIN_PASSWORD_AWAL (minimal 8 karakter) dulu, baru jalankan fungsi ini.');
-  }
-  PropertiesService.getScriptProperties().setProperty('ADMIN_PASSWORD', ADMIN_PASSWORD_AWAL);
-  Logger.log('Password admin tersimpan. Sekarang hapus password dari kode.');
+/**
+ * OPSIONAL: ganti password admin tanpa mengubah kode.
+ * Isi PASSWORD_BARU, jalankan fungsi ini sekali, lalu KOSONGKAN lagi PASSWORD_BARU.
+ * Password disimpan sebagai hash di Script Properties dan menggantikan ADMIN_PASS_HASH.
+ */
+function ubahPasswordAdmin() {
+  const PASSWORD_BARU = '';
+  if (PASSWORD_BARU.length < 8) throw new Error('Isi PASSWORD_BARU (minimal 8 karakter) dulu.');
+  PropertiesService.getScriptProperties().setProperty('ADMIN_PASS_HASH', sha256Hex_(PASSWORD_BARU));
+  Logger.log('Password admin diganti. Kosongkan lagi PASSWORD_BARU di kode.');
 }
 
 // ----------------------------- ENTRY POINT ----------------------------------
@@ -367,10 +373,9 @@ function actSetConfig_(auth, d) {
 function checkAdmin_(auth) {
   auth = auth || {};
   if (isLocked_('admin')) return { ok: false, error: 'Terlalu banyak percobaan gagal. Coba lagi dalam 10 menit.' };
-  const pass = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
-  if (!pass) return { ok: false, error: 'Password admin belum diatur. Jalankan setupAdminPassword() di Apps Script.' };
+  const storedHash = PropertiesService.getScriptProperties().getProperty('ADMIN_PASS_HASH') || ADMIN_PASS_HASH;
   const okUser = safeEq_(String(auth.u || '').trim().toLowerCase(), ADMIN_USER.toLowerCase());
-  const okPass = safeEq_(String(auth.p || ''), pass);
+  const okPass = safeEq_(sha256Hex_(String(auth.p || '')), storedHash);
   if (okUser && okPass) { clearFail_('admin'); return { ok: true }; }
   addFail_('admin');
   return { ok: false, error: 'Username atau password admin salah!' };
@@ -517,6 +522,11 @@ function saveImage_(dataUrl, email) {
 }
 
 // ----------------------------- BANTUAN: KEAMANAN ----------------------------
+
+function sha256Hex_(text) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(text), Utilities.Charset.UTF_8);
+  return bytes.map(b => ('0' + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2)).join('');
+}
 
 function hash_(salt, clientHash) {
   const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(salt) + ':' + String(clientHash), Utilities.Charset.UTF_8);
