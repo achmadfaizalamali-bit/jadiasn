@@ -39,6 +39,7 @@
         }
     .materi h4{font-weight:800;color:#1e3a8a;margin:.75rem 0 .25rem}.materi ul{list-style:disc;padding-left:1.1rem}.materi li{margin:.2rem 0;line-height:1.65}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}.frac>span:first-child{border-bottom:1.5px solid;padding:0 .2em}.rad{border-top:1.5px solid;padding:0 .1em}
+#app-content p,#app-content h2,#app-content h3{overflow-wrap:anywhere}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
@@ -214,7 +215,8 @@ const db = {
     post(action, auth, payload) {
         if (!GOOGLE_SHEET_WEBAPP_URL) return;
         fetch(GOOGLE_SHEET_WEBAPP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action, auth, payload }) }).catch(() => {
-            if (action !== 'SUBMIT_SCORE') return;
+            if (action === 'SET_READ' || action === 'SET_STATE') return;
+            if (action !== 'SUBMIT_SCORE') { ui.showToast('GAGAL terkirim. Cek internet lalu ulangi.'); return; }
             const q = JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING) || '[]');
             q.push({ email: auth.email, payload });
             localStorage.setItem(STORAGE_KEYS.PENDING, JSON.stringify(q));
@@ -587,7 +589,7 @@ const ASLI_TO2_TWK = [
 ["Wawasan Kebangsaan","Dalam Astagatra Ketahanan Nasional, unsur Trigatra (gatra alamiah) meliputi...",["Geografi, kekayaan alam, dan kependudukan","Ideologi, politik, dan ekonomi","Sosial budaya dan pertahanan keamanan","Politik, ekonomi, dan sosial budaya","Ideologi, geografi, dan kependudukan"],"Trigatra terdiri atas geografi, kekayaan alam, dan kependudukan; sisanya adalah Pancagatra."],
 ["Wawasan Kebangsaan","Urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat adalah...",["Politik luar negeri","Pendidikan","Kesehatan","Penataan ruang","Pariwisata"],"Urusan absolut: politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama."],
 ["Pilar Kebangsaan","Ketentuan bahwa bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan terdapat pada...",["Pasal 37 ayat (5)","Pasal 37 ayat (1)","Pasal 37 ayat (3)","Pasal 3 ayat (1)","Pasal 18 ayat (1)"],"Pasal 37 ayat (5) UUD 1945 mengunci bentuk NKRI dari perubahan."],
-["Bahasa Indonesia & Kata Baku","Daftar kata berikut yang ejaannya sesuai KBBI dan PUEBI adalah...",["apotek, nasihat, objek","apotik, nasihat, objek","apotek, nasehat, objek","apotek, nasihat, obyek","apotik, nasehat, obyek"],"Bentuk baku: apotek, nasihat, objek."],
+["Bahasa Indonesia & Kata Baku","Daftar kata berikut yang ejaannya sesuai KBBI dan EYD Edisi V adalah...",["apotek, nasihat, objek","apotik, nasihat, objek","apotek, nasehat, objek","apotek, nasihat, obyek","apotik, nasehat, obyek"],"Bentuk baku: apotek, nasihat, objek."],
 ["Bahasa Indonesia & Kata Baku","Bentuk berimbuhan me- dari kata dasar 'pengaruh' yang sesuai kaidah adalah...",["memengaruhi","mempengaruhi","mengpengaruhi","memepengaruhi","mempengaruhkan"],"Huruf awal p pada kata dasar luluh bila mendapat awalan me-, sehingga menjadi memengaruhi."],
 ["Bahasa Indonesia & Kata Baku","Kalimat dengan penggunaan tanda koma yang tepat adalah...",["Apabila seluruh berkas telah lengkap, pemohon dapat mengambil izin.","Pemohon dapat mengambil izin, apabila seluruh berkas telah lengkap.","Apabila seluruh berkas telah lengkap pemohon dapat mengambil izin.","Apabila, seluruh berkas telah lengkap pemohon dapat mengambil izin.","Apabila seluruh berkas telah lengkap; pemohon dapat mengambil izin."],"Anak kalimat yang mendahului induk kalimat dipisah koma; bila di belakang induk kalimat, tidak diberi koma."],
 ["Bahasa Indonesia & Kata Baku","Rangkaian kata yang tidak mengandung kesalahan ejaan adalah...",["sekadar, silakan, hakikat","sekedar, silakan, hakikat","sekadar, silahkan, hakikat","sekadar, silakan, hakekat","sekedar, silahkan, hakekat"],"Bentuk baku: sekadar, silakan, hakikat."]
@@ -692,7 +694,7 @@ const ASLI_TO3_TWK = [
 ["Pilar Kebangsaan","Menurut Pasal 22E ayat (5) UUD 1945, pemilu diselenggarakan oleh komisi pemilihan umum yang bersifat...",["Nasional, tetap, dan mandiri","Lokal, sementara, dan terbuka","Daerah, ad hoc, dan mandiri","Nasional, sementara, dan terbuka","Regional, tetap, dan tertutup"],"KPU bersifat nasional, tetap, dan mandiri."],
 ["Pilar Kebangsaan","Urutan hierarki peraturan perundang-undangan yang benar dari atas ke bawah adalah...",["UUD 1945, Ketetapan MPR, UU/Perppu, Peraturan Pemerintah, Peraturan Presiden","Ketetapan MPR, UUD 1945, UU/Perppu, Peraturan Presiden, Peraturan Pemerintah","UUD 1945, UU/Perppu, Ketetapan MPR, Peraturan Pemerintah, Peraturan Presiden","UUD 1945, Ketetapan MPR, Peraturan Pemerintah, UU/Perppu, Peraturan Presiden","UU/Perppu, UUD 1945, Ketetapan MPR, Peraturan Presiden, Peraturan Pemerintah"],"UU No. 12 Tahun 2011 Pasal 7 ayat (1)."],
 ["Pilar Kebangsaan","Bendera Negara Sang Merah Putih memiliki perbandingan lebar dan panjang...",["2 : 3","1 : 2","3 : 4","1 : 3","3 : 5"],"UU No. 24 Tahun 2009 menetapkan ukuran lebar berbanding panjang 2 : 3."],
-["Sejarah Kebangsaan","Prasasti tertua yang menyebut Kerajaan Sriwijaya, berangka tahun 683 Masehi, adalah...",["Kedukan Bukit","Yupa","Tugu","Canggal","Kebon Kopi"],"Prasasti Kedukan Bukit di Palembang menyebut perjalanan suci Dapunta Hyang dan berdirinya Sriwijaya."],
+["Sejarah Kebangsaan","Prasasti tertua yang menyebut Kerajaan Sriwijaya adalah...",["Kedukan Bukit","Yupa","Tugu","Canggal","Kebon Kopi"],"Prasasti Kedukan Bukit di Palembang menyebut perjalanan suci Dapunta Hyang dan berdirinya Sriwijaya."],
 ["Sejarah Kebangsaan","Sumpah Palapa untuk menyatukan Nusantara diucapkan oleh...",["Gajah Mada","Hayam Wuruk","Mpu Prapanca","Raden Wijaya","Tribhuwana Tunggadewi"],"Mahapatih Gajah Mada bersumpah tidak akan menikmati palapa sebelum Nusantara bersatu."],
 ["Sejarah Kebangsaan","Perserikatan dagang Belanda VOC didirikan pada tahun...",["1602","1596","1799","1830","1908"],"VOC dibentuk 1602 dan dibubarkan 1799."],
 ["Sejarah Kebangsaan","Sistem tanam paksa (Cultuurstelsel) pada 1830 dicetuskan oleh Gubernur Jenderal...",["Johannes van den Bosch","Herman Willem Daendels","Thomas Stamford Raffles","Conrad Theodor van Deventer","Jan Pieterszoon Coen"],"Van den Bosch memberlakukan Cultuurstelsel untuk menambah kas negeri Belanda."],
@@ -827,7 +829,7 @@ const ASLI_SKD_TWK = [
 ["Wawasan Kebangsaan","Hak DPR untuk meminta keterangan kepada pemerintah tentang kebijakan penting dan strategis disebut hak...",["Interpelasi","Angket","Menyatakan pendapat","Imunitas","Budget"],"Interpelasi meminta keterangan; angket menyelidiki; menyatakan pendapat menyampaikan sikap."],
 ["Bahasa Indonesia & Kata Baku","Deretan kata yang seluruhnya sesuai dengan KBBI adalah...",["andal, saksama, kuitansi","handal, saksama, kuitansi","andal, seksama, kuitansi","andal, saksama, kwitansi","handal, seksama, kwitansi"],"Bentuk baku: andal, saksama, kuitansi."],
 ["Bahasa Indonesia & Kata Baku","Kalimat yang memiliki subjek jelas adalah...",["Rapat itu membahas anggaran tahun depan.","Dalam rapat itu membahas anggaran tahun depan.","Di dalam rapat itu membahas anggaran tahun depan.","Pada rapat itu membahas anggaran tahun depan.","Untuk rapat itu membahas anggaran tahun depan."],"Subjek tidak boleh didahului kata depan; kata depan menghilangkan fungsi subjek."],
-["Bahasa Indonesia & Kata Baku","Penulisan waktu dan tanggal yang sesuai PUEBI terdapat pada kalimat...",["Rapat dimulai pukul 09.30 WIB pada 5 Agustus 2026.","Rapat dimulai pukul 09:30 wib pada 5 agustus 2026.","Rapat dimulai pukul 09,30 WIB pada 5 Agustus 2026.","Rapat dimulai Pukul 09.30 WIB pada 5 agustus 2026.","Rapat dimulai pukul 09.30 Wib pada 5-Agustus-2026."],"Pukul memakai titik (09.30), WIB huruf kapital semua, dan nama bulan berawal huruf kapital."],
+["Bahasa Indonesia & Kata Baku","Penulisan waktu dan tanggal yang sesuai EYD Edisi V terdapat pada kalimat...",["Rapat dimulai pukul 09.30 WIB pada 5 Agustus 2026.","Rapat dimulai pukul 09:30 wib pada 5 agustus 2026.","Rapat dimulai pukul 09,30 WIB pada 5 Agustus 2026.","Rapat dimulai Pukul 09.30 WIB pada 5 agustus 2026.","Rapat dimulai pukul 09.30 Wib pada 5-Agustus-2026."],"Pukul memakai titik (09.30), WIB huruf kapital semua, dan nama bulan berawal huruf kapital."],
 ["Bahasa Indonesia & Kata Baku","Bentuk aktif baku dari kata dasar 'ubah' adalah...",["mengubah","merubah","menguba","mengubahkan","menubah"],"Awalan me- + ubah menjadi mengubah; merubah adalah bentuk tidak baku."]
 ];
 
@@ -1005,8 +1007,19 @@ const app = {
     activeTryout: JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_TRYOUT) || 'null'),
 
     init() {
-        this.currentUser = null;
+        const sesi = JSON.parse(localStorage.getItem('skd_session_v1') || 'null');
+        this.currentUser = sesi ? sesi.user : null;
+        this.authHash = sesi ? sesi.hash : null;
         this.isAdmin = false;
+        if (sesi) db.call('CHAT_GET', { email: sesi.user.email, hash: sesi.hash }).then(d => {
+            if (this.authHash !== sesi.hash) return;
+            if (!d.ok) { if (String(d.error).startsWith('Sesi tidak valid')) this.logout(); return; }
+            this.currentUser = { ...this.currentUser, ...d.user };
+            db.chats[sesi.user.email] = d.chat || [];
+            this.saveSession();
+            this.flushPending();
+            if (['home', 'tryout', 'profil', 'chat'].includes(this.view)) this.navigate(this.view);
+        });
         if (this.activeTryout && !this.activeTryout.finished) {
             if (this.activeTryout.questionOrder) {
                 const bank = TRYOUT_BANKS[this.activeTryout.paket || 1];
@@ -1074,7 +1087,11 @@ const app = {
         (db.rankings || []).forEach(r => { if (r.uid && r.uid === u.uid) set.add(/^\d+$/.test(String(r.paket)) ? Number(r.paket) : r.paket); });
         return set;
     },
+    saveSession() {
+        if (this.currentUser && this.authHash) localStorage.setItem('skd_session_v1', JSON.stringify({ user: this.currentUser, hash: this.authHash }));
+    },
     logout() {
+        localStorage.removeItem('skd_session_v1');
         this.currentUser = null; this.isAdmin = false; this.authHash = null; db.adminAuth = null;
         db.users = []; db.chats = {}; this.authMode = 'login';
         ui.showToast('Anda telah keluar.');
@@ -1097,12 +1114,12 @@ const app = {
     },
     async syncMe() {
         if (!this.currentUser || !this.authHash) return;
-        const d = await db.call('CHAT_GET', { email: this.currentUser.email, hash: this.authHash });
-        if (!d.ok) return;
-        const email = this.currentUser.email;
+        const email = this.currentUser.email, hash = this.authHash;
+        const d = await db.call('CHAT_GET', { email, hash });
+        if (!d.ok || this.currentUser?.email !== email || this.authHash !== hash) return; // sudah logout / ganti akun
         const accessChanged = Number(d.user.activeUntil) !== Number(this.currentUser.activeUntil);
         const chatChanged = JSON.stringify(db.chats[email]) !== JSON.stringify(d.chat);
-        this.currentUser = { ...this.currentUser, ...d.user };
+        this.currentUser = { ...this.currentUser, ...d.user }; this.saveSession();
         db.chats[email] = d.chat || [];
         if (this.view === 'chat' && chatChanged) {
             const b = document.getElementById('chat-box');
@@ -1204,7 +1221,7 @@ const app = {
             const d = await db.call('ADMIN_DATA', { auth: { u, p } });
             if (!d.ok) { ui.showToast(d.error || 'Username atau password admin salah!'); return; }
             db.adminAuth = { u, p };
-            this.isAdmin = true; this.currentUser = null;
+            this.isAdmin = true; this.currentUser = null; localStorage.removeItem('skd_session_v1');
             db.users = d.users || []; db.referrals = d.referrals || []; db.chats = d.chats || {};
             db.config = { ...DEFAULT_CONFIG, ...d.config };
             ui.showToast('Selamat datang, Admin!');
@@ -1214,7 +1231,7 @@ const app = {
         const hash = await sha256(p);
         const d = await db.call('LOGIN', { email: u.toLowerCase(), hash });
         if (!d.ok) { ui.showToast(d.error || 'Email atau password salah!'); return; }
-        this.currentUser = d.user; this.authHash = hash; this.isAdmin = false;
+        this.currentUser = d.user; this.authHash = hash; this.isAdmin = false; this.saveSession();
         db.chats[d.user.email] = d.chat || [];
         ui.showToast(`Selamat datang, ${d.user.name}!`);
         this.flushPending();
@@ -1235,7 +1252,7 @@ const app = {
         ui.showToast('Mendaftarkan akun...');
         const d = await db.call('REGISTER', payload);
         if (!d.ok) { ui.showToast(d.error || 'Pendaftaran gagal.'); return; }
-        this.currentUser = d.user; this.authHash = payload.passHash;
+        this.currentUser = d.user; this.authHash = payload.passHash; this.saveSession();
         ui.showToast('Pendaftaran berhasil! Kirim bukti transfer lewat Chat Admin untuk aktivasi.');
         this.navigate('home');
     },
@@ -2011,7 +2028,7 @@ const app = {
         form.reset();
         const b = document.getElementById('chat-box');
         if (b) { b.innerHTML = this.chatHTML(db.chats[email], 'user'); b.scrollTop = b.scrollHeight; }
-        ui.showToast('Pesan terkirim ke Admin');
+        ui.showToast('Mengirim pesan ke Admin...');
     },
 
 
