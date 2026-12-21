@@ -2080,12 +2080,13 @@ const app = {
         const c = db.config;
         return `
         <div class="space-y-3 fade-in">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="app.navigate('home')" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i>Kembali</button>
                 <div>
                     <h2 class="text-lg font-extrabold text-slate-900">Chat Admin Jadi ASN</h2>
                     <p class="text-xs text-slate-500">Kirim bukti transfer untuk aktivasi Tryout & Ujian SKD.</p>
                 </div>
-                <button onclick="app.navigate('home')" class="text-xs font-bold text-blue-900">← Beranda</button>
+                
             </div>
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] text-amber-900 leading-relaxed">
                 <strong>${rupiah(c.price)} / ${Math.round(c.durationDays / 30)} bulan.</strong> ${esc(c.bank)}
@@ -2151,7 +2152,7 @@ const app = {
             </div>
             <div class="grid grid-cols-4 gap-1.5 bg-slate-200/70 p-1 rounded-2xl text-xs font-bold">
                 ${[{ k: 'users', l: 'User' }, { k: 'referral', l: 'Referral' }, { k: 'chat', l: 'Chat' }, { k: 'config', l: 'Harga' }].map(t =>
-                    `<button onclick="app.adminTab='${t.k}'; app.navigate('admin')" class="py-2 rounded-xl transition ${tab === t.k ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-600'}">${t.l}</button>`).join('')}
+                    `<button onclick="app.adminChatUser=null; app.adminTab='${t.k}'; app.navigate('admin')" class="py-2 rounded-xl transition ${tab === t.k ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-600'}">${t.l}</button>`).join('')}
             </div>
 
             ${tab === 'users' ? `
@@ -2173,13 +2174,14 @@ const app = {
 
             ${tab === 'chat' ? `
             <div class="space-y-3">
-                <div id="admin-chat-users" class="space-y-2">${this.adminChatUsersHTML()}</div>
+                <div id="admin-chat-users" class="space-y-2" ${this.adminChatUser ? 'hidden' : ''}>${this.adminChatUsersHTML()}</div>
                 ${this.adminChatUser ? `
+                <div class="flex items-center gap-2"><button type="button" onclick="app.adminChatUser=null; app.navigate('admin')" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i>Kembali</button><p class="font-extrabold text-sm truncate">${esc((db.users.find(u => u.email === this.adminChatUser) || {}).name || this.adminChatUser)}</p></div>
                 <div id="admin-chat-box" class="bg-white rounded-2xl border border-slate-200 p-3 h-72 overflow-y-auto space-y-2">${this.chatHTML(db.chats[this.adminChatUser] || [], 'admin')}</div>
                 <form onsubmit="app.adminSendChat(event)" class="flex gap-2">
                     <input id="admin-chat-text" type="text" required maxlength="500" placeholder="Balas pesan user..." class="flex-1 px-3 py-2 rounded-xl border text-xs">
                     <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">Balas</button>
-                </form>` : `<p class="text-xs text-slate-500 text-center py-6">Pilih user di atas untuk membalas chat & cek bukti transfer.</p>`}
+                </form>` : ''}
             </div>` : ''}
 
             ${tab === 'config' ? `
@@ -2514,13 +2516,13 @@ new MutationObserver(fmt).observe(document.body,{childList:true,subtree:true}); 
 
 /* Notifikasi chat */
 const KEY='skd_chat_seen_v1', seen=JSON.parse(localStorage.getItem(KEY)||'{}');
-const unread=(email,me)=>{const m=db.chats[email]||[]; let own=-1; m.forEach((x,i)=>{if(x.from===me)own=i}); return m.slice(Math.max(own+1,seen[me+email]||0)).filter(x=>x.from!==me).length;};
-const mark=(email,me)=>{seen[me+email]=(db.chats[email]||[]).length; localStorage.setItem(KEY,JSON.stringify(seen));};
+const unread=(email,me)=>{const m=db.chats[email]||[]; let own=-1; m.forEach((x,i)=>{if(x.from===me)own=i}); const k=seen[me+email]||0; return m.slice(Math.max(own+1,k>m.length?0:k)).filter(x=>x.from!==me).length;};
+const mark=(email,me)=>{if(document.hidden)return; seen[me+email]=(db.chats[email]||[]).length; localStorage.setItem(KEY,JSON.stringify(seen));};
 const bell=document.createElement('button');
 bell.className='hidden fixed right-3 bottom-20 z-[80] bg-rose-600 text-white text-xs font-bold rounded-full px-4 py-3 shadow-xl';
 document.body.appendChild(bell);
-bell.onclick=()=>{if(app.isAdmin){app.adminTab='chat';app.navigate('admin')}else app.navigate('chat')};
-let last=0; const title=document.title;
+bell.onclick=()=>{if(app.isAdmin){app.adminTab='chat';app.adminChatUser=null;app.navigate('admin')}else app.navigate('chat')};
+let last=0; const title=document.title; const out=app.logout; app.logout=function(...a){last=0; sent=[]; this.adminChatUser=null; this.chatFilter='unread'; const r=out.apply(this,a); update(); return r;};
 const update=()=>{
  let n=0;
  if(app.isAdmin){ if(app.view==='admin'&&app.adminTab==='chat'&&app.adminChatUser)mark(app.adminChatUser,'admin'); db.users.forEach(u=>n+=unread(u.email,'admin')); }
@@ -2538,15 +2540,27 @@ app.adminChatUsersHTML=function(){
   <button onclick="app.openChat(${x.i})" class="flex-1 min-w-0 text-left text-xs"><p class="${n?'font-extrabold':'font-semibold text-slate-600'}">${esc(x.u.name)}</p><p class="truncate text-slate-500">${esc(x.m.at(-1).text||'Foto')}</p></button>
   <span class="text-[10px] font-bold ${n?'text-rose-600':'text-slate-400'}">${n?n+' belum dibaca':'Sudah dibaca'}</span>
   <button onclick="app.setClosed(${x.i},${!closed})" class="px-2 py-1 rounded-lg border text-[10px] font-bold">${closed?'Buka lagi':'Tutup'}</button></div>`;};
- const isShut=x=>x.m.length<=(shut[x.u.email]||0), c=all.filter(isShut);
- return (all.filter(x=>!isShut(x)).map(x=>row(x,false)).join('')||'<p class="text-xs text-slate-400">Belum ada chat aktif.</p>')+(c.length?`<details><summary class="text-xs text-slate-500">Chat ditutup (${c.length})</summary><div class="space-y-2 mt-2">${c.map(x=>row(x,true)).join('')}</div></details>`:'');
+ const isShut=x=>x.m.length<=(shut[x.u.email]||0), c=all.filter(isShut), open=all.filter(x=>!isShut(x));
+ const nu=open.filter(x=>unread(x.u.email,'admin')), rd=open.filter(x=>!unread(x.u.email,'admin')), f=app.chatFilter||'unread';
+ const tab=(k,l,n)=>`<button onclick="app.chatFilter='${k}';app.softAdmin()" style="flex:1;padding:.5rem;border-radius:.75rem;font-size:12px;font-weight:700;${f===k?'background:#1e3a8a;color:#fff':'background:#e2e8f0;color:#475569'}">${l} (${n})</button>`;
+ const view=f==='unread'?nu:rd;
+ return `<div style="display:flex;gap:.4rem">${tab('unread','Belum dibaca',nu.length)}${tab('read','Chat sudah dibaca',rd.length)}</div>`+(view.map(x=>row(x,false)).join('')||`<p class="text-xs text-slate-400">${f==='unread'?'Tidak ada chat baru.':'Belum ada chat yang dibaca.'}</p>`)+(c.length?`<details><summary class="text-xs text-slate-500">Chat ditutup (${c.length})</summary><div class="space-y-2 mt-2">${c.map(x=>row(x,true)).join('')}</div></details>`:'');
 };
-app.openChat=i=>{app.adminChatUser=db.users[i].email; mark(app.adminChatUser,'admin'); app.navigate('admin');};
+app.openChat=i=>{app.adminChatUser=db.users[i].email; mark(app.adminChatUser,'admin'); app.navigate('admin'); const b=document.getElementById('admin-chat-box'); if(b)b.scrollTop=b.scrollHeight;};
 app.setClosed=(i,close)=>{const email=db.users[i].email,count=(db.chats[email]||[]).length; db.closed=db.closed||{};
  if(close){db.closed[email]=count;mark(email,'admin');if(app.adminChatUser===email)app.adminChatUser=null;}else delete db.closed[email];
  db.post(close?'CLOSE_CHAT':'REOPEN_CHAT',db.adminAuth,{email,count}); app.navigate('admin'); };
+let sent=[]; const shutNow={};
+const same=(email,m)=>(db.chats[email]||[]).filter(x=>x.from===m.from&&x.text===m.text).length;
+const post=db.post; db.post=function(action,auth,p){
+ if(action==='CHAT'){const email=p.text!==undefined&&auth&&auth.email?auth.email:p.email, m=(db.chats[email]||[]).at(-1); if(m)sent.push({email,m,n:same(email,m),t:Date.now()});}
+ if(action==='CLOSE_CHAT'||action==='REOPEN_CHAT')shutNow[p.email]={v:action==='CLOSE_CHAT'?p.count:0,t:Date.now()};
+ return post.call(this,action,auth,p);};
+const keep=()=>{sent=sent.filter(x=>Date.now()-x.t<30000); sent.forEach(x=>{if(db.chats[x.email]&&same(x.email,x.m)<x.n)db.chats[x.email].push(x.m);});
+ Object.entries(shutNow).forEach(([e,x])=>{if(Date.now()-x.t<30000){db.closed=db.closed||{};db.closed[e]=x.v;}});};
+const sync=app.syncMe; app.syncMe=async function(){await sync.apply(this); if(this.currentUser){keep(); const b=document.getElementById('chat-box'); if(b&&this.view==='chat'){const h=this.chatHTML(db.chats[this.currentUser.email],'user'); if(b.innerHTML!==h){b.innerHTML=h;}}}};
 const pull=db.pullAdmin;
-db.pullAdmin=async function(){const call=this.call; let d; this.call=async(...a)=>(d=await call.apply(this,a)); const ok=await pull.call(this); this.call=call; if(ok)this.closed=d.closed||{}; return ok;};
+db.pullAdmin=async function(){const call=this.call; let d; this.call=async(...a)=>(d=await call.apply(this,a)); const ok=await pull.call(this); this.call=call; if(ok){this.closed=d.closed||{}; keep();} return ok;};
 app.poll=async function(){ if(this.isAdmin){if(await db.pullAdmin())this.softAdmin();} else if(this.currentUser)await this.syncMe(); update(); };
 const nav=app.navigate; app.navigate=function(...a){const r=nav.apply(this,a); update(); return r;};
 const soft=app.softAdmin; app.softAdmin=function(){soft.apply(this); update(); list();};
