@@ -61,9 +61,10 @@ const SHEETS = {
   Referrals: ['code', 'owner', 'createdAt'],
   Chats:     ['email', 'from', 'text', 'img', 'time', 'ts'],
   Rankings:  ['id', 'paket', 'uid', 'name', 'email', 'twk', 'tiu', 'tkp', 'total', 'passed', 'date', 'ts'],
-  Config:    ['key', 'value']
+  Config:    ['key', 'value'],
+  Reads:     ['key', 'value']   // status baca & tutup chat admin: "read:<email>" / "closed:<email>" = jumlah pesan
 };
-const NUMERIC_COLS = { Users: ['activeUntil', 'createdAt'], Referrals: ['createdAt'], Chats: ['ts'], Rankings: ['twk', 'tiu', 'tkp', 'total', 'ts'] };
+const NUMERIC_COLS = { Users: ['activeUntil', 'createdAt'], Referrals: ['createdAt'], Chats: ['ts'], Rankings: ['twk', 'tiu', 'tkp', 'total', 'ts'], Reads: ['value'] };
 
 // ----------------------------- SETUP ----------------------------------------
 
@@ -143,6 +144,8 @@ function routePost_(action, auth, payload) {
     case 'ADD_REFERRAL':  return withLock_(() => actAddReferral_(auth, payload));
     case 'DEL_REFERRAL':  return withLock_(() => actDelReferral_(auth, payload));
     case 'SET_CONFIG':    return withLock_(() => actSetConfig_(auth, payload));
+    case 'SET_STATE':     return withLock_(() => actSetState_(auth, payload));
+    case 'SET_READ':      return withLock_(() => actSetRead_(auth, payload));
     default:              return { ok: false, error: 'Aksi tidak dikenal.' };
   }
 }
@@ -179,7 +182,7 @@ function actLogin_(p) {
     return { ok: false, error: 'Email atau password salah!' };
   }
   clearFail_('login:' + email);
-  return { ok: true, user: publicUser_(u), chat: getChat_(email) };
+  return { ok: true, user: publicUser_(u), chat: getChat_(email), read: getState_('uread:' + email) };
 }
 
 function actRegister_(p) {
@@ -245,7 +248,7 @@ function actReset_(p) {
 function actChatGet_(p) {
   const u = authUser_({ email: p.email, hash: p.hash });
   if (!u) return { ok: false, error: 'Sesi tidak valid. Silakan login ulang.' };
-  return { ok: true, user: publicUser_(u), chat: getChat_(u.email) };
+  return { ok: true, user: publicUser_(u), chat: getChat_(u.email), read: getState_('uread:' + u.email) };
 }
 
 // ----------------------------- AKSI ADMIN (GET) -----------------------------
@@ -261,7 +264,9 @@ function actAdminData_(p) {
     const k = String(c.email);
     (chats[k] = chats[k] || []).push(chatMsg_(c));
   });
-  return { ok: true, users: users, referrals: referrals, chats: chats, config: getConfig_() };
+  const state = {};
+  readRows_('Reads').forEach(r => { state[String(r.key)] = num_(r.value); });
+  return { ok: true, users: users, referrals: referrals, chats: chats, config: getConfig_(), state: state };
 }
 
 // ----------------------------- AKSI POST ------------------------------------
@@ -346,6 +351,44 @@ function actDelReferral_(auth, d) {
     if (String(vals[i][0]).toUpperCase() === code) sh.deleteRow(i + 1);
   }
   return { ok: true };
+}
+
+/** Simpan status baca / tutup chat admin agar tetap ada setelah logout atau ganti perangkat. */
+function actSetState_(auth, d) {
+  if (!checkAdmin_(auth).ok) return { ok: false };
+  const key = String(d.key || '').trim().toLowerCase().slice(0, 120);
+  if (!/^(read|closed):/.test(key)) return { ok: false };
+  // status baca hanya boleh naik; status tutup boleh diubah ke 0 (buka lagi)
+  writeState_(key, d.value, key.indexOf('read:') === 0);
+  return { ok: true };
+}
+
+/** User menandai chat dari admin sudah dibaca (disimpan per email, hanya boleh naik). */
+function actSetRead_(auth, d) {
+  const u = authUser_(auth);
+  if (!u) return { ok: false };
+  writeState_('uread:' + u.email, d.value, true);
+  return { ok: true };
+}
+
+function getState_(key) {
+  const rows = readRows_('Reads');
+  for (let i = 0; i < rows.length; i++) if (String(rows[i].key) === key) return num_(rows[i].value);
+  return 0;
+}
+
+function writeState_(key, value, onlyIncrease) {
+  value = Math.max(0, Math.round(num_(value)));
+  const sh = getSheet_('Reads');
+  const vals = sh.getDataRange().getValues();
+  for (let i = 1; i < vals.length; i++) {
+    if (String(vals[i][0]) === key) {
+      if (onlyIncrease && value <= num_(vals[i][1])) return;
+      sh.getRange(i + 1, 2).setValue(value);
+      return;
+    }
+  }
+  appendRow_('Reads', { key: key, value: value });
 }
 
 function actSetConfig_(auth, d) {
@@ -478,7 +521,7 @@ function publicUser_(u) {
 }
 
 function chatMsg_(c) {
-  const m = { from: String(c.from), text: String(c.text), time: String(c.time) };
+  const m = { from: String(c.from), text: String(c.text), time: String(c.time), ts: num_(c.ts) };
   if (c.img) m.img = String(c.img);
   return m;
 }
