@@ -183,7 +183,7 @@ const MATERI_DATA = {
  * =========================================================================
  * Tempel URL Web App dari Google Apps Script (Code.gs) di sini:
  */
-const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbztLS8KaqtZNTcyEpsU-XGaFw6VAjjSyw-09BlnxXw5vDElEs4IUmd1m7KE0NWaKts/exec';
+const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbw0Q17eTdYxvrQfnIOBWNczQlfJtnq3k3I5I4Xve-64rSW8nxpM2OJEF8UQ3hGDAjU/exec';
 
 const DB_KEYS = { CONFIG: 'skd_db_config_v3', RANKINGS: 'skd_db_rankings_v3' };
 const DEFAULT_CONFIG = {
@@ -204,13 +204,21 @@ const db = {
     async call(action, params = {}) {
         if (!GOOGLE_SHEET_WEBAPP_URL) return { ok: false, error: 'GOOGLE_SHEET_WEBAPP_URL belum diisi di file HTML.' };
         try {
-            const r = await fetch(`${GOOGLE_SHEET_WEBAPP_URL}?action=${action}&p=${encodeURIComponent(JSON.stringify(params))}&t=${Date.now()}`, { cache: 'no-store' });
-            return await r.json();
+            const viaGet = async () => (await fetch(`${GOOGLE_SHEET_WEBAPP_URL}?action=${action}&p=${encodeURIComponent(JSON.stringify(params))}&t=${Date.now()}`, { cache: 'no-store' })).json();
+            if (action === 'PUBLIC') return await viaGet();
+            const r = await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action, params }) });
+            const d = await r.json();
+            return d.error === 'Aksi tidak dikenal.' ? await viaGet() : d; // Code.gs lama
         } catch (err) { return { ok: false, error: 'Gagal terhubung ke Google Sheet. Cek koneksi & URL Web App.' }; }
     },
     post(action, auth, payload) {
         if (!GOOGLE_SHEET_WEBAPP_URL) return;
-        fetch(GOOGLE_SHEET_WEBAPP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action, auth, payload }) }).catch(() => {});
+        fetch(GOOGLE_SHEET_WEBAPP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action, auth, payload }) }).catch(() => {
+            if (action !== 'SUBMIT_SCORE') return;
+            const q = JSON.parse(localStorage.getItem(STORAGE_KEYS.PENDING) || '[]');
+            q.push({ email: auth.email, payload });
+            localStorage.setItem(STORAGE_KEYS.PENDING, JSON.stringify(q));
+        });
     },
     async pullPublic() {
         const d = await this.call('PUBLIC');
@@ -1753,12 +1761,13 @@ const app = {
             return;
         }
         ui.showToast(autoSubmit ? 'Waktu habis! Tryout otomatis disubmit.' : 'Tryout selesai! Menampilkan hasil & ranking.');
+        if (owner && owner.email !== this.currentUser.email) { this.navigate('home'); return; }
         this.openReview(record.id);
     },
 
     renderTryout() {
         // Intro screen if no active tryout
-        if (!this.activeTryout || this.activeTryout.finished) {
+        if (!this.activeTryout || this.activeTryout.finished || (this.activeTryout.owner && this.activeTryout.owner.email !== this.currentUser?.email)) {
             const user = this.getUserRecord();
             const approved = !!app.hasAccess(user);
             const completed = this.getCompletedPakets();
@@ -2466,6 +2475,26 @@ const nav=app.navigate; app.navigate=function(...a){const r=nav.apply(this,a); u
 const soft=app.softAdmin; app.softAdmin=function(){soft.apply(this); update(); list();};
 setTimeout(()=>app.poll(),2000);
 })();
+</script>
+<script>
+document.addEventListener('click', e => {
+    const a = e.target.closest('a[target="_blank"]'), img = a && a.querySelector('img');
+    if (!img) return;
+    e.preventDefault();
+    const o = document.createElement('div'); o.id = 'img-view';
+    o.style.cssText = 'position:fixed;inset:0;z-index:200;background:#000e;display:flex;align-items:center;justify-content:center';
+    const big = new Image(); big.src = img.src; big.style.cssText = 'max-width:100%;max-height:100%';
+    o.appendChild(big); o.onclick = () => o.remove(); document.body.appendChild(o);
+});
+window.appBack = () => {
+    const v = document.getElementById('img-view'); if (v) { v.remove(); return true; }
+    for (const id of ['custom-modal', 'grid-modal']) {
+        const m = document.getElementById(id);
+        if (m && !m.classList.contains('hidden')) { m.classList.add('hidden'); return true; }
+    }
+    if (app.view && app.view !== 'home') { app.navigate('home'); return true; }
+    return false;
+};
 </script>
 </body>
 </html>
