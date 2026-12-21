@@ -37,7 +37,9 @@
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-    </style>
+    .materi h4{font-weight:800;color:#1e3a8a;margin:.75rem 0 .25rem}.materi ul{list-style:disc;padding-left:1.1rem}.materi li{margin:.2rem 0;line-height:1.65}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}.frac>span:first-child{border-bottom:1.5px solid;padding:0 .2em}.rad{border-top:1.5px solid;padding:0 .1em}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
@@ -158,20 +160,20 @@
  */
 const MATERI_DATA = {
     TWK: [
-        { id: 'twk-1', title: 'Nasionalisme & Integritas', body: 'Nasionalisme menekankan cinta tanah air dan kepentingan bangsa di atas golongan. Integritas menuntut kejujuran, transparansi, antikorupsi, dan konsistensi antara ucapan dan tindakan ASN.' },
-        { id: 'twk-2', title: 'Bela Negara', body: 'Tekad, sikap, dan perilaku warga negara yang dijiwai kecintaan pada NKRI berdasarkan Pancasila & UUD 1945 untuk menjamin kelangsungan hidup bangsa dari ancaman militer maupun nonmiliter.' },
-        { id: 'twk-3', title: 'Empat Konsensus Kebangsaan', body: 'Pancasila sebagai dasar & ideologi negara, UUD 1945 sebagai konstitusi tertinggi, NKRI sebagai bentuk negara kesatuan, dan Bhinneka Tunggal Ika sebagai semboyan persatuan dalam keberagaman.' },
-        { id: 'twk-4', title: 'Bahasa Indonesia (EYD V)', body: 'Fokus pada kemampuan berbahasa resmi, kalimat efektif, pemahaman paragraf, tanda baca, serta kata baku sesuai KBBI: aktivitas, risiko, apotek, kualitas, praktik, analisis, sistem.' }
+        { id: 'twk-1', title: 'Nasionalisme & Integritas', body: "<h4>Nasionalisme</h4><ul><li>Cinta tanah air dan mendahulukan kepentingan bangsa di atas pribadi atau golongan.</li><li>Berbeda dengan chauvinisme, yang merendahkan bangsa lain.</li></ul><h4>Integritas</h4><ul><li>Selaras antara ucapan dan tindakan: jujur, disiplin, tanggung jawab, antikorupsi.</li></ul><h4>Cara menjawab</h4><ul><li>Pilih sikap yang taat aturan sekaligus menjaga persatuan.</li></ul>" },
+        { id: 'twk-2', title: 'Bela Negara', body: "<h4>Dasar hukum</h4><ul><li>UUD 1945 Pasal 27 ayat (3): hak dan kewajiban bela negara.</li><li>Pasal 30: pertahanan dan keamanan negara.</li><li>UU No. 23 Tahun 2019 tentang PSDN.</li></ul><h4>Lima nilai dasar</h4><ul><li>Cinta tanah air</li><li>Sadar berbangsa dan bernegara</li><li>Setia pada Pancasila sebagai ideologi negara</li><li>Rela berkorban</li><li>Kemampuan awal bela negara</li></ul>" },
+        { id: 'twk-3', title: 'Empat Konsensus Kebangsaan', body: "<h4>Pancasila</h4><ul><li>Dasar dan ideologi negara, disahkan 18 Agustus 1945 dalam Pembukaan UUD.</li></ul><h4>UUD 1945</h4><ul><li>Konstitusi tertinggi, diamandemen 4 kali (1999 sampai 2002).</li><li>MK menguji UU terhadap UUD; MA menguji peraturan di bawah UU terhadap UU.</li></ul><h4>NKRI</h4><ul><li>Pasal 1 ayat (1): negara kesatuan berbentuk republik.</li></ul><h4>Bhinneka Tunggal Ika</h4><ul><li>Berbeda-beda tetapi tetap satu; dari Kitab Sutasoma karya Mpu Tantular.</li></ul>" },
+        { id: 'twk-4', title: 'Bahasa Indonesia (EYD V)', body: "<h4>Kalimat efektif</h4><ul><li>Punya subjek dan predikat yang jelas, hemat kata, dan paralel.</li><li>Hindari pemborosan seperti \"agar supaya\" atau \"para hadirin\".</li></ul><h4>Kata baku</h4><ul><li>aktivitas, risiko, apotek, kualitas, praktik, analisis, sistem.</li></ul><h4>Paragraf</h4><ul><li>Ide pokok biasanya di kalimat pertama (deduktif) atau terakhir (induktif).</li></ul>" }
     ],
     TIU: [
-        { id: 'tiu-1', title: 'Verbal: Silogisme, Penalaran Induktif & Analitis', body: 'Silogisme menguji penarikan kesimpulan deduktif (modus ponens/tollens). Penalaran induktif menarik simpulan umum dari fakta-fakta khusus. Analitis menguji pemetaan posisi, urutan, dan jadwal bersyarat.' },
-        { id: 'tiu-2', title: 'Numerik: Berhitung, Deret/Tabel & Perbandingan', body: 'Mencakup operasi hitung cepat (persen/pecahan), deret angka dan variasi tabel berpola, perbandingan kuantitatif (P vs Q / kecukupan data), serta soal cerita kerja bersama, jarak-waktu, dan diskon bertingkat.' },
-        { id: 'tiu-3', title: 'Figural: Serial, Analogi Gambar & Penalaran Matriks', body: 'Perhatikan pola rotasi (90°/180°), pencerminan, penambahan/pengurangan elemen, serta konsistensi baris dan kolom pada matriks 3×3.' }
+        { id: 'tiu-1', title: 'Verbal: Silogisme, Penalaran Induktif & Analitis', body: "<h4>Silogisme</h4><ul><li>Modus ponens: jika P maka Q; P; maka Q.</li><li>Modus tollens: jika P maka Q; bukan Q; maka bukan P.</li><li>Silogisme: jika P maka Q; jika Q maka R; maka jika P maka R.</li><li>Dua premis \"sebagian\" tidak menghasilkan kesimpulan pasti.</li></ul><h4>Analitis</h4><ul><li>Buat tabel atau urutan, isi syarat yang pasti lebih dulu.</li></ul>" },
+        { id: 'tiu-2', title: 'Numerik: Berhitung, Deret/Tabel & Perbandingan', body: "<h4>Pecahan</h4><ul><li>Jumlah atau kurang: samakan penyebut. 1/2 + 1/3 = 5/6</li><li>Kali: pembilang × pembilang. 2/3 x 3/5 = 2/5</li><li>Bagi: kalikan dengan kebalikannya.</li></ul><h4>Pangkat dan akar</h4><ul><li>2 pangkat 3 = 8, dan akar 144 = 12.</li><li>Urutan hitung: kurung, pangkat/akar, kali/bagi, tambah/kurang.</li></ul><h4>Deret</h4><ul><li>Aritmetika: suku ke-n = a + (n - 1)b.</li><li>Jika selisih tidak tetap, periksa selisih tingkat dua atau deret selang-seling.</li></ul><h4>Soal cerita</h4><ul><li>Kerja bersama: waktu = (a × b)/(a + b).</li><li>Kecepatan = jarak/waktu.</li><li>Diskon 20% lalu 10%: bayar 0,8 x 0,9 = 72% (bukan 70%).</li></ul>" },
+        { id: 'tiu-3', title: 'Figural: Serial, Analogi Gambar & Penalaran Matriks', body: "<h4>Pola yang dicek</h4><ul><li>Rotasi (45°, 90°, 180°) searah atau berlawanan jarum jam.</li><li>Pencerminan, pertambahan elemen, perubahan arsiran.</li></ul><h4>Strategi</h4><ul><li>Amati satu unsur dulu, coret opsi yang tidak cocok, lalu unsur berikutnya.</li><li>Pada matriks 3×3, cek pola per baris dan per kolom.</li></ul>" }
     ],
     TKP: [
-        { id: 'tkp-1', title: 'Pelayanan Publik, Jejaring Kerja & Sosial Budaya', body: 'Utamakan layanan prima, ramah, adil, dan solutif. Bangun kolaborasi lintas unit secara terbuka, serta jaga toleransi dan penghormatan terhadap keberagaman sosial budaya.' },
-        { id: 'tkp-2', title: 'Profesionalisme & Anti Radikalisme', body: 'Tuntas bekerja sesuai target dan aturan, berani menolak gratifikasi/pelanggaran, serta tegas menolak paham radikal, hoaks, dan provokasi perpecahan.' },
-        { id: 'tkp-3', title: 'Adaptasi terhadap Perkembangan TIK', body: 'Cepat mempelajari sistem digital baru, memanfaatkan teknologi untuk efisiensi kerja, serta menjaga keamanan data pribadi dan instansi dari ancaman siber.' }
+        { id: 'tkp-1', title: 'Pelayanan Publik, Jejaring Kerja & Sosial Budaya', body: "<h4>Pelayanan publik</h4><ul><li>Cepat, ramah, adil, sesuai prosedur, dan memberi solusi.</li></ul><h4>Jejaring kerja</h4><ul><li>Proaktif berkoordinasi dan berbagi informasi.</li></ul><h4>Sosial budaya</h4><ul><li>Menghargai perbedaan dan menyesuaikan cara komunikasi.</li></ul><h4>Penilaian</h4><ul><li>Tiap opsi bernilai 1 sampai 5; pilih tindakan paling aktif dan bertanggung jawab.</li></ul>" },
+        { id: 'tkp-2', title: 'Profesionalisme & Anti Radikalisme', body: "<h4>Profesionalisme</h4><ul><li>Menuntaskan tugas sesuai target, mutu, dan aturan.</li><li>Menolak gratifikasi dan melapor lewat jalur resmi.</li></ul><h4>Anti radikalisme</h4><ul><li>Cek fakta, tolak ajakan kekerasan, ajak berdialog, laporkan bila membahayakan.</li></ul>" },
+        { id: 'tkp-3', title: 'Adaptasi terhadap Perkembangan TIK', body: "<h4>Adaptasi</h4><ul><li>Mau belajar sistem baru dan membantu rekan yang kesulitan.</li></ul><h4>Keamanan digital</h4><ul><li>Jaga kata sandi dan OTP, aktifkan verifikasi dua langkah.</li><li>Waspadai tautan phishing; jangan sebarkan data instansi.</li></ul>" }
     ]
 };
 
@@ -624,7 +626,7 @@ const ASLI_TO1_TIU = [
 ["Analitis: Jadwal","Lima rapat P, Q, R, S, T diadakan Senin-Jumat, satu per hari. P sebelum Q, R pada hari Rabu, S sehari setelah R, T hari pertama. Rapat Q diadakan hari...",["Jumat","Senin","Selasa","Rabu","Kamis"],"T Senin, R Rabu, S Kamis; sisa Selasa dan Jumat dengan P sebelum Q, jadi Q Jumat."],
 ["Analitis: Logika","Jika Ani datang maka Budi datang. Jika Budi datang maka Citra tidak datang. Citra datang. Pernyataan yang pasti benar adalah...",["Ani tidak datang","Ani datang","Budi datang","Ani dan Budi datang","Budi datang tetapi Ani tidak"],"Citra datang maka Budi tidak datang; Budi tidak datang maka Ani tidak datang."],
 ["Analitis: Posisi","Empat orang (Rina, Sari, Tono, Udin) duduk melingkar. Rina berhadapan dengan Sari, dan Tono di sebelah kanan Rina. Udin berhadapan dengan...",["Tono","Rina","Sari","Tidak ada","Tidak dapat ditentukan"],"Pada empat kursi melingkar, dua pasang berhadapan: Rina-Sari dan Tono-Udin."],
-["Analitis: Kejujuran","Hanya satu dari X, Y, Z yang jujur. X: 'Y bohong.' Y: 'Z bohong.' Z: 'X dan Y bohong.' Yang jujur adalah...",["Y","X","Z","X dan Z","Tidak ada"],"Hanya jika Y jujur seluruh pernyataan konsisten: X dan Z bohong."]
+["Numerik: Aljabar","Jika 3x - 7 = 2x + 5, maka nilai 2x + 1 adalah...",["25","23","24","13","27"],"3x - 2x = 5 + 7 sehingga x = 12. Maka 2x + 1 = 25."]
 ];
 
 
@@ -755,7 +757,7 @@ const ASLI_TO2_TIU = [
 ["Analitis: Jadwal","Lima petugas M, N, O, P, Q bertugas Senin-Jumat, satu orang per hari. N bertugas Selasa, Q sehari setelah N, M hari Jumat, dan O sebelum P. P bertugas hari...",["Kamis","Senin","Selasa","Rabu","Jumat"],"Selasa N, Rabu Q, Jumat M; sisa Senin dan Kamis dengan O sebelum P, jadi P Kamis."],
 ["Analitis: Logika","Jika Dani lulus maka Eka lulus. Jika Eka lulus maka Fani tidak lulus. Fani lulus. Pernyataan yang pasti benar adalah...",["Dani tidak lulus","Dani lulus","Eka lulus","Dani dan Eka lulus","Eka lulus tetapi Dani tidak"],"Fani lulus maka Eka tidak lulus; Eka tidak lulus maka Dani tidak lulus."],
 ["Analitis: Posisi","Lima rumah berjajar dari kiri ke kanan berwarna merah, biru, hijau, kuning, putih. Merah paling kiri, biru tepat di kanan merah, putih paling kanan, dan hijau di sebelah kiri kuning. Rumah di tengah berwarna...",["Hijau","Merah","Biru","Kuning","Putih"],"Urutan: merah, biru, hijau, kuning, putih."],
-["Analitis: Kejujuran","Tepat satu dari X, Y, Z yang berbohong. X: 'Y jujur.' Y: 'Z berbohong.' Z: 'X dan Y berbohong.' Yang berbohong adalah...",["Z","X","Y","X dan Y","Tidak ada"],"Jika X atau Y berbohong, pernyataan Z menjadi salah juga sehingga ada dua pembohong; hanya Z berbohong yang konsisten."]
+["Numerik: Pecahan","Hasil dari 2/3 + 3/4 - 5/12 adalah...",["1","5/6","7/6","11/12","13/12"],"Samakan penyebut: 8/12 + 9/12 - 5/12 = 12/12 = 1."]
 ];
 
 const ASLI_TO2_TKP = [
@@ -997,7 +999,7 @@ const ASLI_SKD_TIU = [
 ["Analitis: Jadwal","Lima pegawai piket Senin-Jumat, satu orang per hari. Gita piket Rabu, Heri sehari sebelum Gita, Indra sehari sesudah Gita, dan Joni sebelum Heri. Kiki piket hari...",["Jumat","Senin","Selasa","Rabu","Kamis"],"Joni Senin, Heri Selasa, Gita Rabu, Indra Kamis; sisa Jumat untuk Kiki."],
 ["Analitis: Logika","Rapat dihadiri tepat dua dari tiga orang: Ucok, Vina, Wati. Ucok hadir, dan jika Ucok hadir maka Wati tidak hadir. Yang hadir adalah...",["Ucok dan Vina","Ucok dan Wati","Vina dan Wati","Hanya Vina","Tidak dapat ditentukan"],"Wati tidak hadir, maka dua yang hadir adalah Ucok dan Vina."],
 ["Analitis: Posisi","Enam kursi melingkar bernomor 1-6 searah jarum jam; kursi berhadapan: 1-4, 2-5, 3-6. Ani di kursi 1, Budi berhadapan dengan Ani, Cica di kursi berikutnya searah jarum jam dari Ani, Dedi berhadapan dengan Cica, dan Eko di kursi sebelum Ani (berlawanan jarum jam). Fira berhadapan dengan...",["Eko","Ani","Budi","Cica","Dedi"],"Ani 1, Cica 2, Fira 3, Budi 4, Dedi 5, Eko 6; kursi 3 berhadapan dengan kursi 6 (Eko)."],
-["Analitis: Kejujuran","Satu dari Andi, Beni, dan Cici adalah pelaku. Andi: 'Bukan saya.' Beni: 'Cici pelakunya.' Cici: 'Beni berbohong.' Hanya satu pernyataan yang jujur. Pelakunya adalah...",["Andi","Beni","Cici","Andi dan Beni","Tidak dapat ditentukan"],"Pernyataan Beni dan Cici saling bertentangan sehingga salah satunya jujur; berarti Andi berbohong dan Andi pelakunya."]
+["Numerik: Deret","Suku berikutnya dari deret 3, 7, 13, 21, 31, ... adalah...",["43","41","39","45","47"],"Selisihnya +4, +6, +8, +10, berikutnya +12. Jadi 31 + 12 = 43."]
 ];
 
 /* TKP: pilihan ditulis urut skor 5,4,3,2,1 */
@@ -1553,7 +1555,7 @@ const app = {
                                 ${done ? '✓ Selesai' : 'Tandai Selesai'}
                             </button>
                         </div>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.body}</p>
+                        <div class="materi mtk text-xs text-slate-700">${item.body}</div>
                     </div>`;
                 }).join('')}
             </div>
@@ -1592,7 +1594,7 @@ const app = {
                     <span class="text-[11px] font-bold text-blue-900">${q.cat} • No. ${this.latihanIdx + 1} / ${list.length}</span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${q.sub}</span>
                 </div>
-                <p class="text-sm font-medium text-slate-900 mt-3 leading-relaxed">${q.q}</p>
+                <p class="mtk text-sm font-medium text-slate-900 mt-3 leading-relaxed">${q.q}</p>
                 <div class="mt-4 space-y-2">
                     ${q.opts.map((opt, idx) => {
                         let cls = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
@@ -1604,7 +1606,7 @@ const app = {
                         return `
                         <button onclick="app.answerLatihan(${q.id}, ${idx})" class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
                             <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 bg-slate-100 text-slate-700">${opt.label}</span>
-                            <span class="text-xs sm:text-sm leading-snug flex-1">${opt.text}</span>
+                            <span class="mtk text-xs sm:text-sm leading-snug flex-1">${opt.text}</span>
                             ${isAnswered && q.cat === 'TKP' ? `<span class="text-[10px] font-bold shrink-0">Poin ${opt.score}</span>` : ''}
                         </button>`;
                     }).join('')}
@@ -1612,7 +1614,7 @@ const app = {
                 ${isAnswered ? `
                 <div class="mt-4 p-3 rounded-xl bg-blue-50/80 border border-blue-200">
                     <p class="text-[11px] font-bold text-blue-900 mb-0.5"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Pembahasan:</p>
-                    <p class="text-xs text-slate-700 leading-relaxed">${q.exp}</p>
+                    <p class="mtk text-xs text-slate-700 leading-relaxed">${q.exp}</p>
                 </div>` : ''}
             </div>
             <div class="grid grid-cols-2 gap-2">
@@ -1979,7 +1981,7 @@ const app = {
             <!-- Question Box (No Answers/Explanations Shown!) -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
                 <p class="text-[11px] font-semibold text-slate-500 mb-2">${q.sub}</p>
-                <p class="text-sm font-medium text-slate-900 leading-relaxed">${q.q}</p>
+                <p class="mtk text-sm font-medium text-slate-900 leading-relaxed">${q.q}</p>
 
                 <div class="mt-4 space-y-2.5">
                     ${q.opts.map((opt, optIdx) => {
@@ -1987,7 +1989,7 @@ const app = {
                         return `
                         <button onclick="app.selectTryoutAnswer(${q.id}, ${optIdx})" class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3 ${selected ? 'border-blue-900 bg-blue-50 text-blue-950 font-semibold' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800'}">
                             <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${selected ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700'}">${opt.label}</span>
-                            <span class="text-xs sm:text-sm leading-snug flex-1">${opt.text}</span>
+                            <span class="mtk text-xs sm:text-sm leading-snug flex-1">${opt.text}</span>
                         </button>`;
                     }).join('')}
                 </div>
@@ -2171,7 +2173,7 @@ const app = {
 
             ${tab === 'chat' ? `
             <div class="space-y-3">
-                <div id="admin-chat-users" class="flex gap-2 overflow-x-auto no-scrollbar">${this.adminChatUsersHTML()}</div>
+                <div id="admin-chat-users" class="space-y-2">${this.adminChatUsersHTML()}</div>
                 ${this.adminChatUser ? `
                 <div id="admin-chat-box" class="bg-white rounded-2xl border border-slate-200 p-3 h-72 overflow-y-auto space-y-2">${this.chatHTML(db.chats[this.adminChatUser] || [], 'admin')}</div>
                 <form onsubmit="app.adminSendChat(event)" class="flex gap-2">
@@ -2430,7 +2432,7 @@ const app = {
                                 : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isEmpty ? 'Kosong (0)' : (isCorrect ? 'Benar (+5)' : 'Salah (0)')}</span>`
                             }
                         </div>
-                        <p class="text-xs sm:text-sm font-medium text-slate-900 mt-2.5 leading-relaxed">${q.q}</p>
+                        <p class="mtk text-xs sm:text-sm font-medium text-slate-900 mt-2.5 leading-relaxed">${q.q}</p>
                         <div class="mt-2.5 space-y-1.5">
                             ${q.opts.map((opt, idx) => {
                                 const isUser = chosen === idx;
@@ -2440,14 +2442,14 @@ const app = {
                                 else if (isUser && !isKey) bg = 'bg-rose-50 text-rose-900 border-rose-300';
                                 return `
                                 <div class="p-2 rounded-lg border text-xs flex items-start justify-between gap-2 ${bg}">
-                                    <span><strong>${opt.label}.</strong> ${opt.text} ${isUser ? '<em class="text-[10px] opacity-80">(Pilihan Anda)</em>' : ''}</span>
+                                    <span class="mtk"><strong>${opt.label}.</strong> ${opt.text} ${isUser ? '<em class="text-[10px] opacity-80">(Pilihan Anda)</em>' : ''}</span>
                                     ${q.cat === 'TKP' ? `<span class="shrink-0 font-bold text-[10px]">Poin ${opt.score}</span>` : (isKey ? '<i class="fa-solid fa-check text-emerald-600 mt-0.5"></i>' : '')}
                                 </div>`;
                             }).join('')}
                         </div>
                         <div class="mt-3 p-3 rounded-xl bg-blue-50/70 border border-blue-100">
                             <p class="text-[11px] font-bold text-blue-900 mb-0.5"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Pembahasan:</p>
-                            <p class="text-xs text-slate-700 leading-relaxed">${q.exp}</p>
+                            <p class="mtk text-xs text-slate-700 leading-relaxed">${q.exp}</p>
                         </div>
                     </div>`;
                 }).join('')}
@@ -2493,6 +2495,63 @@ const ui = {
 
 // Boot aplikasi saat halaman dimuat
 window.addEventListener('DOMContentLoaded', () => app.init());
+</script>
+<script>
+(()=>{
+/* Penulisan matematika */
+const T='(\\([^()]*\\)|\\d+(?:[.,]\\d+)?[a-z]?|[a-z])', FR=new RegExp('(?<![\\w/.])'+T+'\\/'+T+'(?![\\w/]|[.,]\\d)','g'), strip=s=>s.replace(/^\((.*)\)$/,'$1');
+const math=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+ .replace(/\b[Aa]kar (?:kuadrat )?(?:dari )?(\d+(?:,\d+)?|\([^()]*\))|√(\d+|\([^()]*\))/g,(m,a,b)=>'√<span class="rad">'+strip(a||b)+'</span>')
+ .replace(/(\d|\)|\b[a-z]) (?:pangkat |\^ ?)(-?\d+|[a-z]\b)/g,'$1<sup>$2</sup>').replace(/\^(-?\d+|[a-z])/g,'<sup>$1</sup>')
+ .replace(FR,(m,a,b)=>'<span class="frac"><span>'+strip(a)+'</span><span>'+strip(b)+'</span></span>')
+ .replace(/(\d|\)) [x*] (?=\d|\()/g,'$1 × ').replace(/(\d[a-z]?|\)|\b[a-z]|<\/sup>) - (?=\d|√|\()/g,'$1 − ');
+const fmt=()=>document.querySelectorAll('.mtk').forEach(el=>{
+ if(el.dataset.f)return; el.dataset.f=1;
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[]; while(w.nextNode())a.push(w.currentNode);
+ a.forEach(n=>{if(n.parentElement.closest('svg'))return; const r=math(n.data); if(r.includes('<')||r.includes('×')||r.includes('−')){const s=document.createElement('span');s.innerHTML=r;n.replaceWith(s);}});
+});
+new MutationObserver(fmt).observe(document.body,{childList:true,subtree:true}); fmt();
+
+/* Notifikasi chat */
+const KEY='skd_chat_seen_v1', seen=JSON.parse(localStorage.getItem(KEY)||'{}');
+const unread=(email,me)=>{const m=db.chats[email]||[]; let own=-1; m.forEach((x,i)=>{if(x.from===me)own=i}); return m.slice(Math.max(own+1,seen[me+email]||0)).filter(x=>x.from!==me).length;};
+const mark=(email,me)=>{seen[me+email]=(db.chats[email]||[]).length; localStorage.setItem(KEY,JSON.stringify(seen));};
+const bell=document.createElement('button');
+bell.className='hidden fixed right-3 bottom-20 z-[80] bg-rose-600 text-white text-xs font-bold rounded-full px-4 py-3 shadow-xl';
+document.body.appendChild(bell);
+bell.onclick=()=>{if(app.isAdmin){app.adminTab='chat';app.navigate('admin')}else app.navigate('chat')};
+let last=0; const title=document.title;
+const update=()=>{
+ let n=0;
+ if(app.isAdmin){ if(app.view==='admin'&&app.adminTab==='chat'&&app.adminChatUser)mark(app.adminChatUser,'admin'); db.users.forEach(u=>n+=unread(u.email,'admin')); }
+ else if(app.currentUser){const e=app.currentUser.email; if(app.view==='chat')mark(e,'user'); n=unread(e,'user');}
+ bell.classList.toggle('hidden',!n); bell.textContent='🔔 '+n+' pesan baru';
+ document.title=(n?'('+n+') ':'')+title;
+ if(n>last){ui.showToast('Ada pesan chat baru'); navigator.vibrate?.(200);} last=n;
+};
+const list=()=>{const c=document.getElementById('admin-chat-users'); if(c)c.innerHTML=app.adminChatUsersHTML();};
+app.adminChatUsersHTML=function(){
+ if(this.view==='admin'&&this.adminTab==='chat'&&this.adminChatUser)mark(this.adminChatUser,'admin');
+ const shut=db.closed||{}, all=db.users.map((u,i)=>({u,i,m:db.chats[u.email]||[]})).filter(x=>x.m.length)
+  .sort((a,b)=>(b.m.at(-1).ts||Date.now())-(a.m.at(-1).ts||Date.now()));
+ const row=(x,closed)=>{const n=unread(x.u.email,'admin');return `<div class="flex items-center gap-2 rounded-xl border p-2.5 ${this.adminChatUser===x.u.email?'border-blue-900 bg-blue-50':n?'border-rose-300 bg-rose-50':'bg-white border-slate-200'}">
+  <button onclick="app.openChat(${x.i})" class="flex-1 min-w-0 text-left text-xs"><p class="${n?'font-extrabold':'font-semibold text-slate-600'}">${esc(x.u.name)}</p><p class="truncate text-slate-500">${esc(x.m.at(-1).text||'Foto')}</p></button>
+  <span class="text-[10px] font-bold ${n?'text-rose-600':'text-slate-400'}">${n?n+' belum dibaca':'Sudah dibaca'}</span>
+  <button onclick="app.setClosed(${x.i},${!closed})" class="px-2 py-1 rounded-lg border text-[10px] font-bold">${closed?'Buka lagi':'Tutup'}</button></div>`;};
+ const isShut=x=>x.m.length<=(shut[x.u.email]||0), c=all.filter(isShut);
+ return (all.filter(x=>!isShut(x)).map(x=>row(x,false)).join('')||'<p class="text-xs text-slate-400">Belum ada chat aktif.</p>')+(c.length?`<details><summary class="text-xs text-slate-500">Chat ditutup (${c.length})</summary><div class="space-y-2 mt-2">${c.map(x=>row(x,true)).join('')}</div></details>`:'');
+};
+app.openChat=i=>{app.adminChatUser=db.users[i].email; mark(app.adminChatUser,'admin'); app.navigate('admin');};
+app.setClosed=(i,close)=>{const email=db.users[i].email,count=(db.chats[email]||[]).length; db.closed=db.closed||{};
+ if(close){db.closed[email]=count;mark(email,'admin');if(app.adminChatUser===email)app.adminChatUser=null;}else delete db.closed[email];
+ db.post(close?'CLOSE_CHAT':'REOPEN_CHAT',db.adminAuth,{email,count}); app.navigate('admin'); };
+const pull=db.pullAdmin;
+db.pullAdmin=async function(){const call=this.call; let d; this.call=async(...a)=>(d=await call.apply(this,a)); const ok=await pull.call(this); this.call=call; if(ok)this.closed=d.closed||{}; return ok;};
+app.poll=async function(){ if(this.isAdmin){if(await db.pullAdmin())this.softAdmin();} else if(this.currentUser)await this.syncMe(); update(); };
+const nav=app.navigate; app.navigate=function(...a){const r=nav.apply(this,a); update(); return r;};
+const soft=app.softAdmin; app.softAdmin=function(){soft.apply(this); update(); list();};
+setTimeout(()=>app.poll(),2000);
+})();
 </script>
 </body>
 </html>
