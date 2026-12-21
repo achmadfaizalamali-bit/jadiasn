@@ -108,7 +108,8 @@ function doGet(e) {
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
-    const res = routePost_(String(body.action || ''), body.auth || {}, body.payload || {});
+    // Aksi baca/login dikirim lewat body (params) agar data login tidak muncul di URL
+    const res = body.params ? route_(String(body.action || ''), body.params) : routePost_(String(body.action || ''), body.auth || {}, body.payload || {});
     return json_(res);
   } catch (err) {
     return json_({ ok: false, error: 'Server error: ' + err.message });
