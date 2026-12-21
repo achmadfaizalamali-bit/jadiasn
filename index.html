@@ -52,7 +52,7 @@
                 </div>
                 <div>
                     <h1 class="font-bold text-base leading-tight tracking-tight">Bimbel SKD CPNS</h1>
-                    <p class="text-[11px] text-amber-300 font-medium">Jadi ASN • CAT Simulation</p>
+                    <p class="text-[11px] text-amber-300 font-medium whitespace-nowrap tracking-tight">Jadi ASN • CAT Simulation</p>
                 </div>
             </div>
             <div id="header-timer-badge" class="hidden items-center gap-2 bg-rose-600/90 border border-rose-400/50 px-3 py-1 rounded-full text-xs font-bold tracking-wider shadow">
@@ -320,143 +320,6 @@ function buildLatihanBank() {
             });
         });
     });
-    return list;
-}
-
-/**
- * =========================================================================
- * GENERATOR 3 PAKET TRYOUT HOTS + 1 UJIAN SKD FINAL (MASING-MASING 110 SOAL)
- * =========================================================================
- */
-function buildTryoutPaket(paketTag) {
-    const labels = ['A', 'B', 'C', 'D', 'E'];
-    const seed = paketTag === 'SKD' ? 9 : Number(paketTag);
-    const list = [];
-    let id = 1;
-
-    // 30 TWK HOTS (Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, Bahasa Indonesia)
-    const twkPool = [
-        { sub: 'Nasionalisme', q: 'Saat menghadapi krisis ekonomi global, wujud nasionalisme paling relevan bagi aparatur negara dalam merumuskan kebijakan adalah...', opts: ['Memprioritaskan kemandirian pangan, produk dalam negeri, dan perlindungan masyarakat rentan', 'Menutup seluruh arus perdagangan luar negeri secara permanen', 'Mengutamakan kepentingan segelintir pelaku usaha besar', 'Menyerahkan seluruh kebijakan pada mekanisme pasar bebas', 'Mengurangi anggaran pelayanan publik dasar di daerah terpencil'], ans: 0, exp: 'Nasionalisme kebijakan publik berorientasi pada kemandirian bangsa dan kesejahteraan seluruh rakyat.' },
-        { sub: 'Integritas', q: 'Seorang pejabat mengetahui ada penggelembungan anggaran di unitnya yang melibatkan atasan langsung. Tindakan berintegritas yang tepat adalah...', opts: ['Melaporkan melalui saluran resmi whistleblowing dengan bukti valid dan tetap menjaga profesionalisme', 'Ikut menandatangani agar tidak menghambat pencairan dana', 'Menyebarkan isu tanpa bukti di media sosial pribadi', 'Diam saja selama tidak menerima bagian uang tersebut', 'Meminta bagian anggaran agar mau menjaga rahasia'], ans: 0, exp: 'Integritas menuntut keberanian melaporkan kecurangan melalui kanal resmi berbasis bukti.' },
-        { sub: 'Bela Negara', q: 'Serangan siber terhadap pusat data layanan publik merupakan ancaman nonmiliter. Bentuk bela negara yang paling tepat dilakukan ASN adalah...', opts: ['Disiplin menerapkan standar keamanan informasi dan tidak sembarangan mengklik tautan mencurigakan', 'Membagikan kata sandi akun kerja agar rekan mudah membantu', 'Menyimpan data kependudukan di komputer pribadi tanpa enkripsi', 'Menganggap keamanan data hanya tanggung jawab tim IT', 'Menggunakan perangkat lunak bajakan untuk menghemat biaya'], ans: 0, exp: 'Kesadaran keamanan siber adalah bagian penting dari kesiapsiagaan bela negara nonmiliter.' },
-        { sub: 'Empat Konsensus Kebangsaan', q: 'Pada kasus uji materi undang-undang yang dianggap bertentangan dengan UUD 1945, lembaga negara yang berwenang memutus pada tingkat pertama dan terakhir adalah...', opts: ['Mahkamah Konstitusi (MK)', 'Mahkamah Agung (MA)', 'Komisi Yudisial (KY)', 'Dewan Perwakilan Rakyat (DPR)', 'Badan Pemeriksa Keuangan (BPK)'], ans: 0, exp: 'Sesuai Pasal 24C UUD 1945, MK berwenang menguji undang-undang terhadap UUD 1945.' },
-        { sub: 'Bahasa Indonesia', q: 'Kalimat efektif dengan seluruh ejaan dan kata baku yang benar sesuai EYD V adalah...', opts: ['Analisis risiko dilakukan agar kualitas layanan publik meningkat.', 'Analisa resiko dilakukan supaya kwalitas layanan publik meningkat.', 'Analisis resiko dilakukan agar kwalitas layanan publik meningkat.', 'Analisa risiko dilakukan supaya kualitas layanan publik meningkat.', 'Analisis risiko dilakukan agar supaya kualitas layanan publik meningkat.'], ans: 0, exp: 'Kata baku yang benar adalah analisis, risiko, dan kualitas; tanpa pemborosan kata "agar supaya".' }
-    ];
-    for (let i = 0; i < 30; i++) {
-        const b = twkPool[(i + seed) % twkPool.length];
-        list.push({
-            id: id++, cat: 'TWK', sub: b.sub,
-            q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TWK ${i + 1}] ${b.q}`,
-            opts: b.opts.map((t, k) => ({ label: labels[k], text: t })),
-            ans: b.ans, exp: b.exp
-        });
-    }
-
-    // 35 TIU HOTS (Verbal, Numerik, Figural)
-    for (let i = 0; i < 35; i++) {
-        const mode = i % 10;
-        if (mode === 0) {
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Verbal: Silogisme',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Jika pelayanan cepat, masyarakat puas. Jika masyarakat puas, kepercayaan publik naik. Saat ini kepercayaan publik tidak naik. Kesimpulan sah adalah...`,
-                opts: ['Pelayanan tidak cepat', 'Pelayanan tetap cepat', 'Masyarakat tetap puas', 'Semua layanan ditutup', 'Tidak dapat disimpulkan'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: 'Modus tollens berantai: (P → Q), (Q → R), dan ~R menghasilkan ~P (pelayanan tidak cepat).'
-            });
-        } else if (mode === 1) {
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Verbal: Penalaran Induktif',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Empat kantor cabang yang memindahkan antrean ke aplikasi seluler memangkas waktu tunggu dari 45 menit menjadi 15 menit. Simpulan induktif yang paling kuat adalah...`,
-                opts: ['Penerapan antrean digital berpotensi mempercepat waktu tunggu di cabang lain', 'Semua kantor cabang lain pasti memiliki masalah antrean yang sama', 'Layanan tatap muka tidak lagi diperlukan sama sekali', 'Aplikasi seluler menjamin tidak pernah terjadi gangguan jaringan', 'Waktu tunggu di seluruh instansi pasti menjadi 15 menit'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: 'Simpulan induktif harus hati-hati dan proporsional terhadap bukti yang diamati.'
-            });
-        } else if (mode === 2) {
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Verbal: Analitis',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Jadwal presentasi: Raka tampil sebelum Sinta, namun setelah Dito. Nadia tampil paling akhir. Siapa yang tampil kedua?`,
-                opts: ['Raka', 'Dito', 'Sinta', 'Nadia', 'Tidak dapat ditentukan'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: 'Urutannya: Dito → Raka → Sinta → Nadia. Maka yang tampil kedua adalah Raka.'
-            });
-        } else if (mode === 3) {
-            const d1 = 10 + (seed * 5) + ((i % 2) * 10);
-            const d2 = 10;
-            const harga = 200000 + (i % 4) * 50000;
-            const akhir = harga * (1 - d1 / 100) * (1 - d2 / 100);
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Numerik: Berhitung',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Sebuah produk seharga Rp${harga.toLocaleString('id-ID')} mendapat diskon bertingkat ${d1}% + ${d2}%. Harga akhirnya adalah...`,
-                opts: [akhir, akhir + 5000, akhir - 5000, akhir + 10000, akhir - 10000].map((v, k) => ({ label: labels[k], text: 'Rp' + Math.round(v).toLocaleString('id-ID') })),
-                ans: 0, exp: `Harga setelah diskon ${d1}% = Rp${(harga * (1 - d1 / 100)).toLocaleString('id-ID')}, lalu diskon ${d2}% = Rp${Math.round(akhir).toLocaleString('id-ID')}.`
-            });
-        } else if (mode === 4) {
-            const a = 2 + seed + (i % 5);
-            const b = a + 3, c = b + 5, d = c + 7, next = d + 9;
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Numerik: Deret Angka / Tabel',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Tentukan nilai berikutnya: ${a}, ${b}, ${c}, ${d}, ...`,
-                opts: [next, next + 2, next - 2, next + 1, next + 4].map((v, k) => ({ label: labels[k], text: String(v) })),
-                ans: 0, exp: `Selisih bertingkat ganjil +3, +5, +7, sehingga berikutnya +9 → ${d} + 9 = ${next}.`
-            });
-        } else if (mode === 5) {
-            const x = 4 + (i % 3) + seed;
-            const P = x * x;
-            const Q = (x - 1) * (x + 1);
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Numerik: Perbandingan Kuantitatif',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Diketahui P = ${x}² dan Q = (${x - 1})(${x + 1}). Hubungan yang benar adalah...`,
-                opts: ['P > Q', 'P < Q', 'P = Q', 'P = 2Q', 'Informasi tidak cukup'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: `P = ${P}, sedangkan Q = x² - 1 = ${Q}. Maka P > Q.`
-            });
-        } else if (mode === 6) {
-            const a = 6, b = 3;
-            const together = (a * b) / (a + b);
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Numerik: Soal Cerita',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Tim A menyelesaikan arsip dalam ${a} jam dan Tim B dalam ${b} jam. Jika bekerja bersama, waktu yang dibutuhkan adalah...`,
-                opts: [`${together} jam`, '3 jam', '4 jam', '1,5 jam', '4,5 jam'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: `Rumus kerja bersama: (a × b)/(a + b) = (${a} × ${b})/(${a} + ${b}) = 18/9 = ${together} jam.`
-            });
-        } else if (mode === 7) {
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Figural: Serial',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Tentukan rotasi gambar selanjutnya pada serial berikut: ${makeFiguralSVG('serial', i)}`,
-                opts: ['Segitiga menghadap kiri (270°)', 'Segitiga menghadap atas (0°)', 'Segitiga menghadap kanan (90°)', 'Segitiga menghadap bawah (180°)', 'Segitiga hilang'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: 'Setiap tahap mengalami rotasi 90° searah jarum jam.'
-            });
-        } else if (mode === 8) {
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Figural: Analogi Gambar',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Jika segitiga berputar 180° dan berubah warna dari putih menjadi hitam, maka panah ke atas akan menjadi...`,
-                opts: ['Panah ke bawah berwarna hitam', 'Panah ke atas berwarna hitam', 'Panah ke kiri berwarna putih', 'Panah ke kanan berwarna hitam', 'Dua panah ke atas berwarna putih'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: 'Transformasi yang sama diterapkan: rotasi 180° (atas → bawah) dan warna putih → hitam.'
-            });
-        } else {
-            list.push({
-                id: id++, cat: 'TIU', sub: 'Figural: Penalaran Matriks',
-                q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TIU ${i + 1}] Lengkapi sel tanda tanya pada matriks 3×3 berikut: ${makeFiguralSVG('matrix', i)}`,
-                opts: ['■■■ (tiga persegi)', '■ (satu persegi)', '■■ (dua persegi)', '▲▲▲ (tiga segitiga)', '●●● (tiga lingkaran)'].map((t, k) => ({ label: labels[k], text: t })),
-                ans: 0, exp: 'Jumlah simbol pada setiap baris bertambah dari 1 → 2 → 3 dengan jenis simbol tetap per baris.'
-            });
-        }
-    }
-
-    // 45 TKP HOTS (6 Aspek Terbaru)
-    const tkpHotsPool = [
-        { sub: 'Pelayanan Publik', q: 'Saat sistem antrean online mengalami gangguan, warga mulai gelisah dan memprotes di loket. Tindakan paling tepat adalah...', texts: ['Menenangkan warga dengan empati, memberi estimasi perbaikan, serta menyiapkan antrean manual sementara', 'Meminta warga menunggu dengan tenang sampai tim IT memperbaiki', 'Menjelaskan bahwa gangguan bukan kesalahan petugas loket', 'Menyarankan warga pulang dan datang keesokan harinya', 'Menutup loket sementara tanpa pemberitahuan'], scores: [5, 4, 3, 2, 1] },
-        { sub: 'Jejaring Kerja', q: 'Unit kerja lain terlambat menyerahkan data pendukung laporan bersama sehingga tenggat waktu hampir terlewat. Sikap terbaik Anda adalah...', texts: ['Menghubungi PIC unit tersebut secara konstruktif, membantu pemetaan kendala, dan menyepakati jadwal kirim bertahap', 'Menunggu hingga data dikirim tanpa menindaklanjuti', 'Menyalahkan unit tersebut dalam rapat evaluasi', 'Mengirim laporan kosong dengan catatan unit lain lalai', 'Mengerjakan data perkiraan sendiri tanpa konfirmasi'], scores: [5, 2, 1, 3, 4] },
-        { sub: 'Sosial Budaya', q: 'Anda ditempatkan di daerah baru dengan kebiasaan masyarakat yang sangat berbeda dari tempat asal Anda. Tindakan Anda adalah...', texts: ['Mempelajari dan menghormati kearifan lokal untuk memperlancar komunikasi dan pelayanan publik', 'Bekerja sesuai prosedur kantor saja tanpa berinteraksi dengan warga', 'Mencoba mengubah tradisi lokal agar sesuai kebiasaan daerah asal', 'Membatasi pergaulan hanya dengan sesama pendatang', 'Mengkritik tradisi lokal yang dianggap tidak efisien'], scores: [5, 3, 2, 1, 4] },
-        { sub: 'Profesionalisme', q: 'Anda menerima tugas mendesak yang berbenturan dengan jadwal rapat rutin mingguan. Langkah paling profesional adalah...', texts: ['Memprioritaskan tugas paling berdampak/mendesak, menginformasikan atasan, dan memastikan kedua agenda tetap tertangani', 'Menghadiri rapat saja dan mengabaikan tugas mendesak', 'Meninggalkan rapat tanpa izin dan tanpa memberi kabar', 'Menolak tugas mendesak karena merasa bukan jadwalnya', 'Menunda keduanya hingga keesokan hari'], scores: [5, 3, 2, 1, 4] },
-        { sub: 'Anti Radikalisme', q: 'Seorang rekan mulai mengajak Anda mengikuti kajian tertutup yang menolak ideologi Pancasila dan memusuhi kelompok berbeda. Sikap Anda adalah...', texts: ['Menolak dengan tegas dan sopan, tetap berpegang pada Empat Konsensus Kebangsaan, serta melaporkan bila mengancam keutuhan unit', 'Ikut sekali saja karena rasa penasaran', 'Mendiamkan agar tidak terjadi konflik', 'Menyebarkan identitas rekan tersebut ke media sosial', 'Menerima ajakan untuk menjaga hubungan baik'], scores: [5, 2, 3, 4, 1] },
-        { sub: 'Adaptasi terhadap Perkembangan TIK', q: 'Pimpinan meminta migrasi seluruh laporan bulanan ke dasbor analitik online yang belum pernah Anda gunakan. Sikap terbaik Anda adalah...', texts: ['Antusias mempelajari panduan dasbor, melakukan uji coba, dan membagikan tips ke tim agar transisi cepat', 'Menggunakan dasbor setelah rekan lain berhasil memakainya', 'Meminta bantuan staf IT untuk mengerjakan seluruh laporan Anda', 'Tetap memakai format manual dengan alasan lebih akurat', 'Menolak migrasi karena merasa terlalu rumit'], scores: [5, 3, 4, 2, 1] }
-    ];
-    for (let i = 0; i < 45; i++) {
-        const b = tkpHotsPool[(i + seed) % tkpHotsPool.length];
-        list.push({
-            id: id++, cat: 'TKP', sub: b.sub,
-            q: `[${paketTag === 'SKD' ? 'SKD' : 'TO' + paketTag} • TKP ${i + 1}] ${b.q}`,
-            opts: b.texts.map((t, k) => ({ label: labels[k], text: t, score: b.scores[k] })),
-            exp: 'Skor 5 diberikan pada sikap paling proaktif, kolaboratif, toleran, berintegritas, profesional, dan adaptif terhadap teknologi.'
-        });
-    }
     return list;
 }
 
@@ -875,7 +738,7 @@ const ASLI_TO3_TIU = [
 ["Analitis: Urutan","A lebih tinggi dari B, B lebih tinggi dari C, D lebih pendek dari C, dan E lebih tinggi dari A. Orang yang paling pendek adalah...",["D","C","B","A","E"],"Urutan dari tertinggi: E, A, B, C, D."],
 ["Analitis: Jadwal","Lima pelatihan P, Q, R, S, T diadakan Senin-Jumat, satu per hari. R pada hari Senin, P pada hari Selasa, T pada hari Jumat, dan Q sehari sebelum S. Pelatihan S diadakan hari...",["Kamis","Senin","Selasa","Rabu","Jumat"],"Sisa Rabu dan Kamis; Q sehari sebelum S, jadi Q Rabu dan S Kamis."],
 ["Analitis: Logika","Rina atau Sinta bertugas jaga, tetapi tidak keduanya. Rina tidak bertugas jaga. Jika Sinta bertugas jaga maka Tomo libur. Pernyataan yang pasti benar adalah...",["Tomo libur","Tomo bertugas jaga","Rina dan Tomo bertugas jaga","Sinta libur","Rina dan Sinta bertugas jaga"],"Rina tidak jaga maka Sinta jaga; Sinta jaga maka Tomo libur."],
-["Analitis: Posisi","Enam kursi bernomor 1-6 berderet. Hana di kursi 1, Dian di kursi 2, Eko tepat di kanan Dian, Fani di kursi 6, dan Gita tepat di kiri Fani. Orang yang duduk di antara Eko dan Gita adalah...",["Irfan","Dian","Fani","Hana","Tidak ada"],"Susunan: Hana, Dian, Eko, Irfan, Gita, Fani."],
+["Analitis: Posisi","Enam kursi bernomor 1-6 berderet. Hana di kursi 1, Dian di kursi 2, Eko tepat di kanan Dian, Fani di kursi 6, Gita tepat di kiri Fani, dan Irfan menempati kursi yang tersisa. Orang yang duduk di antara Eko dan Gita adalah...",["Irfan","Dian","Fani","Hana","Tidak ada"],"Susunan: Hana, Dian, Eko, Irfan, Gita, Fani."],
 ["Analitis: Penalaran","Dokumen berada tepat di salah satu dari tiga paket. Label A: 'Dokumen ada di paket ini.' Label B: 'Dokumen tidak ada di paket A.' Label C: 'Dokumen tidak ada di paket ini.' Tepat satu label benar. Dokumen berada di...",["Paket C","Paket A","Paket B","Paket A atau B","Tidak dapat ditentukan"],"Jika di A atau B, dua label benar; jika di C, hanya label B yang benar."]
 ];
 
@@ -2092,7 +1955,7 @@ const app = {
                     <i class="fa-solid fa-image"></i>
                     <input id="chat-img-input" type="file" accept="image/*" class="hidden" onchange="ui.showToast('Foto dipilih, tekan Kirim')">
                 </label>
-                <input id="chat-text-input" type="text" maxlength="500" placeholder="Tulis pesan / konfirmasi bayar..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+                <input id="chat-text-input" type="text" maxlength="500" placeholder="Tulis pesan / konfirmasi bayar..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
                 <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-900 text-white text-xs font-bold">Kirim</button>
             </form>
         </div>`;
@@ -2512,7 +2375,36 @@ new MutationObserver(fmt).observe(document.body,{childList:true,subtree:true}); 
 /* Notifikasi chat */
 const KEY='skd_chat_seen_v1', seen=JSON.parse(localStorage.getItem(KEY)||'{}');
 const unread=(email,me)=>{const m=db.chats[email]||[]; let own=-1; m.forEach((x,i)=>{if(x.from===me)own=i}); const k=seen[me+email]||0; return m.slice(Math.max(own+1,k>m.length?0:k)).filter(x=>x.from!==me).length;};
-const mark=(email,me)=>{if(document.hidden)return; seen[me+email]=(db.chats[email]||[]).length; localStorage.setItem(KEY,JSON.stringify(seen));};
+const mark=(email,me)=>{
+ if(document.hidden)return;
+ const n=(db.chats[email]||[]).length;
+ if(seen[me+email]===n)return;
+ seen[me+email]=n; localStorage.setItem(KEY,JSON.stringify(seen));
+ if(n<=0)return; /* simpan status baca di server agar tetap ada setelah logout / ganti perangkat */
+ if(me==='admin')db.post('SET_STATE',db.adminAuth,{key:'read:'+email,value:n});
+ else if(app.currentUser&&app.authHash)db.post('SET_READ',{email:app.currentUser.email,hash:app.authHash},{value:n});
+};
+/* Gabungkan status baca dari server setiap kali login / sinkronisasi (admin maupun user) */
+const callOrig=db.call;
+db.call=async function(action,params){
+ const d=await callOrig.call(this,action,params);
+ try{
+  if(d&&d.ok){
+   if(action==='ADMIN_DATA'){
+    this.closed={};
+    Object.entries(d.state||{}).forEach(([k,v])=>{
+     if(k.startsWith('read:')){const e=k.slice(5); seen['admin'+e]=Math.max(seen['admin'+e]||0,Number(v)||0);}
+     else if(k.startsWith('closed:')&&Number(v)>0)this.closed[k.slice(7)]=Number(v);
+    });
+    localStorage.setItem(KEY,JSON.stringify(seen));
+   } else if(d.user&&d.read!==undefined){
+    const k='user'+d.user.email; seen[k]=Math.max(seen[k]||0,Number(d.read)||0);
+    localStorage.setItem(KEY,JSON.stringify(seen));
+   }
+  }
+ }catch(_){}
+ return d;
+};
 const bell=document.createElement('button');
 bell.className='hidden fixed right-3 bottom-20 z-[80] bg-rose-600 text-white text-xs font-bold rounded-full px-4 py-3 shadow-xl';
 document.body.appendChild(bell);
@@ -2544,18 +2436,18 @@ app.adminChatUsersHTML=function(){
 app.openChat=i=>{app.adminChatUser=db.users[i].email; mark(app.adminChatUser,'admin'); app.navigate('admin'); const b=document.getElementById('admin-chat-box'); if(b)b.scrollTop=b.scrollHeight;};
 app.setClosed=(i,close)=>{const email=db.users[i].email,count=(db.chats[email]||[]).length; db.closed=db.closed||{};
  if(close){db.closed[email]=count;mark(email,'admin');if(app.adminChatUser===email)app.adminChatUser=null;}else delete db.closed[email];
- db.post(close?'CLOSE_CHAT':'REOPEN_CHAT',db.adminAuth,{email,count}); app.navigate('admin'); };
+ db.post('SET_STATE',db.adminAuth,{key:'closed:'+email,value:close?count:0}); app.navigate('admin'); };
 let sent=[]; const shutNow={};
 const same=(email,m)=>(db.chats[email]||[]).filter(x=>x.from===m.from&&x.text===m.text).length;
 const post=db.post; db.post=function(action,auth,p){
  if(action==='CHAT'){const email=p.text!==undefined&&auth&&auth.email?auth.email:p.email, m=(db.chats[email]||[]).at(-1); if(m)sent.push({email,m,n:same(email,m),t:Date.now()});}
- if(action==='CLOSE_CHAT'||action==='REOPEN_CHAT')shutNow[p.email]={v:action==='CLOSE_CHAT'?p.count:0,t:Date.now()};
+ if(action==='SET_STATE'&&String(p.key).startsWith('closed:'))shutNow[String(p.key).slice(7)]={v:Number(p.value)||0,t:Date.now()};
  return post.call(this,action,auth,p);};
 const keep=()=>{sent=sent.filter(x=>Date.now()-x.t<30000); sent.forEach(x=>{if(db.chats[x.email]&&same(x.email,x.m)<x.n)db.chats[x.email].push(x.m);});
  Object.entries(shutNow).forEach(([e,x])=>{if(Date.now()-x.t<30000){db.closed=db.closed||{};db.closed[e]=x.v;}});};
 const sync=app.syncMe; app.syncMe=async function(){await sync.apply(this); if(this.currentUser){keep(); const b=document.getElementById('chat-box'); if(b&&this.view==='chat'){const h=this.chatHTML(db.chats[this.currentUser.email],'user'); if(b.innerHTML!==h){b.innerHTML=h;}}}};
 const pull=db.pullAdmin;
-db.pullAdmin=async function(){const call=this.call; let d; this.call=async(...a)=>(d=await call.apply(this,a)); const ok=await pull.call(this); this.call=call; if(ok){this.closed=d.closed||{}; keep();} return ok;};
+db.pullAdmin=async function(){const ok=await pull.call(this); if(ok)keep(); return ok;};
 app.poll=async function(){ if(this.isAdmin){if(await db.pullAdmin())this.softAdmin();} else if(this.currentUser)await this.syncMe(); update(); };
 const nav=app.navigate; app.navigate=function(...a){const r=nav.apply(this,a); update(); return r;};
 const soft=app.softAdmin; app.softAdmin=function(){soft.apply(this); update(); list();};
